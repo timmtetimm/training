@@ -124,6 +124,7 @@ form{display:grid;gap:12px;margin-block:18px}label{font-weight:600;font-size:15p
 <section id="s-kalorien" hidden>
  <div class="sum"><span class="big" id="kSum">0</span><span id="kGoal"></span></div>
  <div class="bar"><i id="kBar"></i></div>
+ <p id="kEat"></p>
  <p id="kProt" class="mut"></p>
  <form id="fK" autocomplete="off">
   <div class="two"><label>Kalorien (kcal)<input id="iK" inputmode="numeric" required></label><label>Protein (g)<input id="iP" inputmode="decimal" placeholder="optional"></label></div>
@@ -485,8 +486,8 @@ function draw(){
  build();
  for(const r of $('list').querySelectorAll('.ex')){const e=r.dataset.e,a=setsOn(day,e);r.querySelectorAll('.sets button').forEach((b,i)=>b.setAttribute('aria-pressed',!!a[i]));r.hidden=isDone(day,e)&&!leaving.has(e);r.classList.toggle('bye',leaving.has(e));const u=cur(e,day);for(const i of r.querySelectorAll('input'))if(document.activeElement!==i){const g=(get(day).log||{})[e]?.[i.dataset.q]??u[i.dataset.q];i.value=g==null?'':kgf(g)}}
  // Kalorien
- const g=DAY,k=sum(day),p=sum(day,'p');$('kSum').textContent=f(k);
- $('kGoal').textContent='kcal, Richtwert '+f(g);
+ const g=DAY,k=sum(day),p=sum(day,'p');$('kSum').textContent=f(Math.abs(g-k));
+ $('kGoal').textContent=k>g?'kcal über dem Richtwert':'kcal übrig';$('kEat').textContent='Gegessen: '+f(k)+' von '+f(g)+' kcal';
  $('kBar').style.width=Math.min(100,k/g*100)+'%';$('kProt').textContent='Protein: '+f(p)+' g eingetragen, Tagesziel '+PROT;
  $('kList').replaceChildren(...(get(day).food||[]).map(x=>{const b=el('button',{type:'button'},'Löschen');b.setAttribute('aria-label',(x.n||'Eintrag')+' löschen');b.onclick=()=>save(day,c=>{c.food=c.food.filter(y=>y.id!==x.id)});return el('div',{className:'row'},el('span',{},x.n||'Eintrag'),el('strong',{},f(x.k)+' kcal'+(x.p?' · '+f(x.p)+' g':'')),b)}));
  const ks=DN.map((_,i)=>add(m,i)),tot=ks.reduce((a,x)=>a+sum(x),0),t0=now(),
