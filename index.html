@@ -14,55 +14,51 @@
 @font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(barlow600.woff2) format('woff2')}
 /* Idee: Jeder Bereich hat die Farbe einer Wettkampfscheibe. Rot 25, Gelb 15, Blau 20, Grün 10. */
 :root{color-scheme:light dark;--bg:#fff;--ink:#221d26;--mut:#655d6b;--line:#ddd5e0;
---c:#c81e33;--on:#fff;--floor:#8f1026;--mark:#c81e33;--soft:#fde8e8}
+--c:#c81e33;--on:#fff;--floor:#8f1026;--mark:#c81e33;--soft:#fde8e8;--edge:#8d8494}
 [data-tab=kalorien]{--c:#ffc629;--on:#221d26;--floor:#e09a00;--mark:#855400;--soft:#fff3cf}
 [data-tab=koerper]{--c:#1f5fd0;--on:#fff;--floor:#1649a8;--mark:#1f5fd0;--soft:#e4edff}
 [data-tab=mehr]{--c:#4a3f9e;--on:#fff;--floor:#372f7a;--mark:#4a3f9e;--soft:#ebe8fb}
 [data-tab=geraete]{--c:#0b7a4c;--on:#fff;--floor:#065636;--mark:#0b7a4c;--soft:#def5ea}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}button,a,summary,label{touch-action:manipulation}button,nav,header{-webkit-user-select:none;user-select:none}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
 h1,h2,h3,.big{font-family:"Lilita One","Arial Black",sans-serif;font-weight:400;line-height:1.08;margin:0}
-h1{font-size:40px}h2{font-size:27px}h3{font-size:21px}p{margin:0}
+h1{font-size:32px}h2{font-size:28px}h3{font-size:20px}p{margin:0}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
 input,select{width:100%;height:48px;padding:0 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .wrap{max-width:680px;margin:0 auto;padding-inline:16px}.mut{color:var(--mut)}
-.main{border:0;border-radius:14px;background:var(--c);color:var(--on);font-weight:600;font-size:17px;min-height:52px;padding:0 20px;box-shadow:0 4px 0 var(--floor)}.main:active{transform:translateY(3px);box-shadow:0 1px 0 var(--floor)}
-@media (prefers-color-scheme:dark){[data-tab=mehr]{--mark:#b7adff;--soft:#292542}:root{--bg:#17141a;--ink:#f6f1f7;--mut:#b9afc0;--line:#443c4a;--mark:#ff8791;--soft:#33202a}[data-tab=kalorien]{--mark:#ffd35c;--soft:#352c1b}[data-tab=koerper]{--mark:#8db6ff;--soft:#1f2942}[data-tab=geraete]{--mark:#62d3a1;--soft:#1a3229}}
+.main{border:0;border-radius:12px;background:var(--c);color:var(--on);font-weight:600;font-size:16px;min-height:52px;padding:0 20px;box-shadow:0 4px 0 var(--floor)}.main:active{transform:translateY(3px);box-shadow:0 1px 0 var(--floor)}
+@media (prefers-color-scheme:dark){[data-tab=mehr]{--mark:#b7adff;--soft:#292542}:root{--edge:#857b8c;--bg:#17141a;--ink:#f6f1f7;--mut:#b9afc0;--line:#443c4a;--mark:#ff8791;--soft:#33202a}[data-tab=kalorien]{--mark:#ffd35c;--soft:#352c1b}[data-tab=koerper]{--mark:#8db6ff;--soft:#1f2942}[data-tab=geraete]{--mark:#62d3a1;--soft:#1a3229}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body data-tab="training">
 
 <style>
-header{--tr:#ffe08a;--ru:#dcd8ff;--trs:#a51326;--rus:#3b3488;touch-action:pan-y;position:relative;background:var(--c);color:var(--on);padding-top:calc(10px + env(safe-area-inset-top,0px));overflow:hidden}header::before{content:"";position:absolute;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0003}header :focus-visible{outline-color:var(--on)}
+header{--tr:#ffe08a;--ru:#dcd8ff;--trs:#a51326;--rus:#3b3488;touch-action:pan-y;position:relative;background:var(--c);color:var(--on);padding-top:calc(4px + env(safe-area-inset-top,0px));overflow:hidden}header::before{content:"";position:absolute;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0003}header :focus-visible{outline-color:var(--on)}
 .wk{display:flex;align-items:center;justify-content:space-between}
-.wk button{background:none;border:0;width:44px;font-size:28px;line-height:1}.wk #today{width:auto;font-size:15px;font-weight:600}
-#days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:16px}
-#days button{border:0;background:none;border-radius:14px;padding:6px 0 7px;line-height:1.2;font-size:14px}
-#days b{display:block;font:400 21px "Lilita One",sans-serif}
-#days i{display:block;height:11px;width:11px;border-radius:50%;margin:4px auto 0;border:2px solid transparent}
+.wk button{background:none;border:0;width:44px;font-size:28px;line-height:1}.wk #today{width:auto;font-size:14px;font-weight:600}
+#days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:8px}
+#days button{border:0;background:none;border-radius:12px;padding:4px 0 6px;line-height:1.15;font-size:14px}
+#days b{display:block;font:400 20px "Lilita One",sans-serif}
+#days i{display:block;height:11px;width:11px;border-radius:50%;margin:2px auto 0;border:2px solid transparent}
 #days .tr i{border-color:currentColor}#days .ok i{background:currentColor}
 #days [aria-pressed=true]{background:var(--on);color:var(--floor)}[data-tab=kalorien] header{--tr:#a01024;--ru:#43389a;--trs:#ffe08a;--rus:#cdc7ff}
 #days button{color:var(--ru)}#days .tr{color:var(--tr)}#days [aria-pressed=true]{color:var(--rus)}#days .tr[aria-pressed=true]{color:var(--trs)}
 [data-tab=training] h1{color:var(--tr)}[data-tab=training].rest h1{color:var(--ru)}
 .gh,main h2,#won h3,summary{color:var(--mark)}.ex h3{color:var(--h)}
-.next{display:block;width:100%;text-align:left;border:0;border-radius:18px;background:var(--soft);padding:18px 20px}.next span{display:block;color:var(--mut)}.next strong{display:block;font:400 27px/1.15 "Lilita One",sans-serif;color:#a01024;margin-block:2px}
+.next{display:block;width:100%;text-align:left;border:0;border-radius:16px;background:var(--soft);padding:16px 20px}.next span{display:block;color:var(--mut)}.next strong{display:block;font:400 28px/1.15 "Lilita One",sans-serif;color:#a01024;margin-block:2px}
 @media (prefers-color-scheme:dark){.next strong{color:#ffe08a}}
-#sub{min-height:24px}#scene{display:block;width:100%;max-width:440px;margin:6px auto 0;overflow:visible}
+#sub{min-height:24px}#scene{display:block;width:100%;max-width:264px;margin:0 auto;overflow:visible}@media(min-width:600px){#scene{max-width:360px}}
 header.rest{--c:#2f2b63;--floor:#231f52}
 body.rest{--c:#4a3f9e;--floor:#372f7a;--mark:#4a3f9e;--soft:#ebe8fb}@media (prefers-color-scheme:dark){body.rest{--mark:#b7adff;--soft:#292542}}[data-tab=koerper] .floor{background:#0d7f52}
-.blink,.breath,.tail,.flag,.deck{transform-box:fill-box}.blink{transform-origin:center;animation:blink 4.6s infinite}@keyframes blink{0%,95%,100%{transform:none}97.5%{transform:scaleY(.08)}}
+.blink,.breath{transform-box:fill-box}.blink{transform-origin:center;animation:blink 4.6s infinite}@keyframes blink{0%,95%,100%{transform:none}97.5%{transform:scaleY(.08)}}
 .breath{transform-origin:bottom;animation:br 3.2s ease-in-out infinite}@keyframes br{50%{transform:scaleY(1.018)}}
-.tail{transform-origin:0 70%;animation:wag 2.8s ease-in-out infinite}@keyframes wag{50%{transform:rotate(-7deg)}}
-.flag{transform-origin:left;animation:fl 2.6s ease-in-out infinite}@keyframes fl{50%{transform:skewY(-5deg)}}
-.deck{transform-origin:bottom;animation:br2 3.4s ease-in-out infinite}@keyframes br2{50%{transform:scaleY(1.05)}}
-.st{transform-box:fill-box;transform-origin:center;animation:st 1.4s ease-in-out infinite}@keyframes st{50%{transform:scale(.6) rotate(20deg)}}
-.floor{background:var(--floor);height:12px}.floor .wrap{display:none}.floor.lv{height:auto;padding-block:9px 13px}.floor.lv .wrap{display:block}
-.lvr{display:flex;justify-content:space-between;gap:12px;font-size:15px}.lvr strong{font-weight:600}.lvb{height:10px;border-radius:5px;background:#ffffff38;margin-top:5px;overflow:hidden}.lvb i{display:block;height:100%;background:#ffc629;border-radius:5px;transition:width .5s}
+.st{transform-box:fill-box;transform-origin:center;animation:st 1.4s ease-in-out 2}@keyframes st{50%{transform:scale(.6) rotate(20deg)}}
+.floor{background:var(--floor);height:12px}.floor .wrap{display:none}.floor.lv{height:auto;padding-block:4px 8px}.floor.lv .wrap{display:block}
+.lvr{display:flex;justify-content:space-between;gap:12px;font-size:14px}.lvr strong{font-weight:600}.lvb{height:8px;border-radius:4px;background:#ffffff38;margin-top:4px;overflow:hidden}.lvb i{display:block;height:100%;background:#ffc629;border-radius:5px;transition:width .5s}
 .plus{animation:plus 1.8s ease-out both}@keyframes plus{0%{opacity:0;transform:translateY(16px)}25%{opacity:1}100%{opacity:1;transform:translateY(-8px)}}
 .lift{animation:lift .5s ease-out}@keyframes lift{0%{transform:translateY(9px)}55%{transform:translateY(-6px)}100%{transform:none}}
 .cheer{animation:hop .5s ease-in-out 4}@keyframes hop{50%{transform:translateY(-9px)}}
-.zz{animation:zz 3s ease-in-out infinite}@keyframes zz{50%{transform:translate(4px,-6px);opacity:.5}}
-#msg{background:var(--soft);padding-block:10px}
+#msg{background:var(--soft);padding-block:12px}
 </style>
 <header><div class="wrap">
  <div class="wk"><button id="prev" aria-label="Vorherige Woche">‹</button><button id="today">Zu heute</button><button id="next" aria-label="Nächste Woche">›</button></div>
@@ -74,29 +70,29 @@ body.rest{--c:#4a3f9e;--floor:#372f7a;--mark:#4a3f9e;--soft:#ebe8fb}@media (pref
 
 <style>
 main section{padding-block:20px 24px}main{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
-.gh:first-child{margin-top:0}.gh{margin-top:26px;color:var(--mark);font-weight:600;font-size:15px}
-.ex{--a:#2b2730;--t:#fff;display:grid;grid-template-columns:minmax(0,1fr) 84px 90px;gap:2px 8px;padding-block:14px 16px;border-bottom:2px solid var(--line)}
+.gh:first-child{margin-top:0}.gh{margin-top:24px;color:var(--mark);font-weight:600;font-size:14px}
+.ex{--a:#2b2730;--t:#fff;display:grid;grid-template-columns:minmax(0,1fr) 80px 92px;gap:2px 8px;padding-block:16px 16px;border-bottom:2px solid var(--line)}
 .ex.bye{animation:bye .55s ease-in forwards;pointer-events:none}@keyframes bye{35%{transform:scale(1.03);opacity:1}100%{transform:translateX(70px) scale(.8);opacity:0}}
-.top{display:flex;gap:12px;align-items:flex-start}.top>div{flex:1}.chk{flex:none;width:48px;height:48px;border:0;border-radius:14px;background:var(--soft);color:var(--mark);display:grid;place-items:center;padding:0}.chk svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.chk:active,.bye .chk{background:var(--c);color:var(--on)}
-#doneL{padding:0 18px 12px}#doneL .row span{line-height:1.3;padding-block:6px}#doneL small{display:block;color:var(--mut);font-size:14px}
-#toast{position:fixed;inset:auto 0 calc(76px + max(0px,env(safe-area-inset-bottom,0px) - 10px));z-index:3;pointer-events:none}#toast .in{pointer-events:auto;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);border-radius:18px;padding:4px 14px 4px 6px;animation:up .3s ease-out}@keyframes up{from{transform:translateY(30px);opacity:0}}
+.top{display:flex;gap:12px;align-items:flex-start}.top>div{flex:1}.chk{flex:none;width:48px;height:48px;border:2px solid var(--edge);border-radius:12px;background:none;color:var(--on);display:grid;place-items:center;padding:0}.chk svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.chk svg{opacity:0}.chk:active,.bye .chk{background:var(--c);border-color:var(--c)}.chk:active svg,.bye .chk svg{opacity:1}
+#doneL{padding:0 16px 12px}#doneL .row span{line-height:1.3;padding-block:8px}#doneL small{display:block;color:var(--mut);font-size:14px}
+#toast{position:fixed;inset:auto 0 calc(76px + max(0px,env(safe-area-inset-bottom,0px) - 10px));z-index:3;pointer-events:none}#toast .in{pointer-events:auto;display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--bg);border-radius:16px;padding:4px 16px 4px 8px;animation:up .3s ease-out}@keyframes up{from{transform:translateY(30px);opacity:0}}
 #toast svg{width:78px;height:78px;flex:none}#toast p{flex:1;line-height:1.3}#toast strong{display:block}#toast button{background:none;border:0;text-decoration:underline;font-weight:600;padding:0 2px}
-.ex p{font-size:15px;color:var(--mut)}.ex .note{color:var(--ink);font-weight:500}
-.kg{position:relative}.kg input{padding:0 27px 0 4px;text-align:right;font-weight:600;font-size:17px}.kg.rp input{padding-right:42px}.kg span{position:absolute;right:8px;top:14px;color:var(--mut);font-size:13px}
+.ex p{font-size:14px;color:var(--mut)}.ex .note{color:var(--ink);font-weight:500}
+.kg{position:relative}.kg input{padding:0 28px 0 4px;text-align:right;font-weight:600;font-size:16px}.kg.rp input{padding-right:44px}.kg span{position:absolute;right:8px;top:14px;color:var(--mut);font-size:14px}
 .ex>:first-child{grid-column:1/-1}.ex .kg{grid-row:2;grid-column:2;align-self:center;margin-top:8px}.ex .rp{grid-column:3}
-.sets{grid-row:2;grid-column:1;display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.ex.time .sets{grid-column:1/-1}
+.sets{grid-row:2;grid-column:1;display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}.ex.time .sets{grid-column:1/-1}
 @media (prefers-color-scheme:dark){.ex.ex.cd{--a:#efe8f2;--t:#221d26}}
 /* Satz-Knöpfe sind Hantelscheiben in der Farbe des Muskelbereichs */
-.sets button{width:58px;height:58px;border-radius:50%;border:3px dashed var(--line);background:var(--bg);font:400 20px "Lilita One",sans-serif;display:grid;place-items:center;padding:0;transition:transform .12s}
-.sets button.w{width:auto;border-radius:29px;padding:0 24px}.sets button:active{transform:scale(.88)}
+.sets button{width:56px;height:56px;border-radius:50%;border:3px solid var(--h);background:var(--bg);font:400 20px "Lilita One",sans-serif;display:grid;place-items:center;padding:0;transition:transform .12s}
+.sets button.w{width:auto;border-radius:28px;padding:0 24px}.sets button:active{transform:scale(.88)}
 .sets [aria-pressed=true]{background:var(--a);border:3px solid var(--a);color:var(--t);box-shadow:inset 0 0 0 4px var(--a),inset 0 0 0 6px color-mix(in srgb,var(--t) 45%,transparent)}
 .sets .pop{animation:pop .35s}@keyframes pop{40%{transform:scale(1.22) rotate(18deg)}}
 .ex.cd{--a:#2b2730;--t:#fff}
 #fin{width:100%;margin-top:24px}#fin.undo{background:none;color:var(--mark);box-shadow:none}
-#won{background:var(--soft);border-radius:18px;padding:20px;margin-top:24px}#won .big{font-size:42px;margin-block:4px}
-details{background:var(--soft);border-radius:18px;margin-top:24px}summary{cursor:pointer;padding:14px 18px;font-weight:600}details ul{margin:0;padding:0 18px 16px 36px}li{margin-bottom:6px}
-.lk{background:none;border:0;padding:0;text-decoration:underline;margin:0}#inst,#hallo{margin-top:20px}.btns{display:grid;gap:14px;margin-top:16px}.lb{display:grid;place-items:center;cursor:pointer;font-size:17px}.lb input{position:absolute;opacity:0;width:1px;height:1px}
-.link{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;color:var(--mark);font-weight:600}
+#won{background:var(--soft);border-radius:16px;padding:20px;margin-top:24px}#won .big{font-size:40px;margin-block:4px}
+details{background:var(--soft);border-radius:16px;margin-top:24px}summary{cursor:pointer;padding:16px 16px;font-weight:600}details ul{margin:0;padding:0 16px 16px 36px}li{margin-bottom:8px}
+.lk{background:none;border:0;padding:0;text-decoration:underline;margin:0}#inst,#hallo{margin-top:20px}.btns{display:grid;gap:16px;margin-top:16px}.lb{display:grid;place-items:center;cursor:pointer;font-size:16px}.lb input{position:absolute;opacity:0;width:1px;height:1px}
+.link{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;color:var(--mark);font-weight:600}
 </style>
 <main class="wrap">
 <div class="res" id="inst" hidden><h3>So wird daraus eine App</h3><p>Tippe in Safari auf <strong>Teilen</strong> und dann auf <strong>Zum Home-Bildschirm</strong>. Öffne die App danach über das neue Symbol. Trag deine Werte erst dort ein, denn Safari und App haben getrennte Speicher.</p></div>
@@ -109,17 +105,17 @@ details{background:var(--soft);border-radius:18px;margin-top:24px}summary{cursor
 </section>
 
 <style>
-.sum{display:flex;align-items:baseline;gap:2px 10px;flex-wrap:wrap}.sum .big{font-size:54px}
+.sum{display:flex;align-items:baseline;gap:2px 12px;flex-wrap:wrap}.sum .big{font-size:52px}
 .bar{height:18px;border-radius:9px;background:var(--soft);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--c);border-radius:9px;transition:width .4s}
-form{display:grid;gap:12px;margin-block:18px}label{font-weight:600;font-size:15px}label input,label select{margin-top:4px;font-weight:400}
+form{display:grid;gap:12px;margin-block:16px}label{font-weight:600;font-size:14px}label input,label select{margin-top:4px;font-weight:400}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
-#quick{display:flex;flex-wrap:wrap;gap:8px}#quick button{border:0;border-radius:22px;background:var(--soft);padding:0 14px;font-weight:500;text-align:left}
+#quick{display:flex;flex-wrap:wrap;gap:8px}#quick button{border:0;border-radius:22px;background:var(--soft);padding:0 16px;font-weight:500;text-align:left}
 .row{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--line);padding-block:4px}.row span{flex:1;overflow-wrap:anywhere}
 .row button{background:none;border:0;color:var(--mark);padding:0 4px;font-weight:500}
-.res{background:var(--soft);border-radius:18px;padding:16px 18px;margin-top:16px}.res p{margin-top:4px}
-.week{display:grid;gap:9px;margin-top:18px}.week div{display:grid;grid-template-columns:28px minmax(0,1fr) 82px;gap:10px;align-items:center}
+.res{background:var(--soft);border-radius:16px;padding:16px 16px;margin-top:16px}.res p{margin-top:4px}
+.week{display:grid;gap:8px;margin-top:16px}.week div{display:grid;grid-template-columns:28px minmax(0,1fr) 84px;gap:12px;align-items:center}
 .week .bar{margin:0;position:relative}.week .bar::after{content:'';position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed var(--ink);opacity:.5}
-.week small{font-size:14px;text-align:right}h2.gap{margin-top:34px}
+.week small{font-size:14px;text-align:right}.week .leer .bar{background:none}.week .leer small{color:var(--mut)}h2.gap{margin-top:32px}
 </style>
 <section id="s-kalorien" hidden>
  <div class="sum"><span class="big" id="kSum">0</span><span id="kGoal"></span></div>
@@ -135,14 +131,14 @@ form{display:grid;gap:12px;margin-block:18px}label{font-weight:600;font-size:15p
  <div id="kList"></div>
  <h2 class="gap">Deine Woche</h2><div class="sum"><span class="big" id="wSum">0</span><span id="wGoal"></span></div><div class="bar"><i id="wBar"></i></div>
  <div class="res"><h3 id="res"></h3><p id="resT"></p></div>
- <div class="week" id="week"></div><p class="mut" style="margin-top:10px;font-size:14px">Die gestrichelte Linie markiert deinen Richtwert.</p>
+ <div class="week" id="week"></div><p class="mut" style="margin-top:12px;font-size:14px">Die gestrichelte Linie markiert deinen Richtwert.</p>
 </section>
 
 <style>
-#chart{width:100%;height:210px;display:block;margin-top:12px}#chart text{fill:var(--mut);font-size:13px}
+#chart{width:100%;height:210px;display:block;margin-top:12px}#chart text{fill:var(--mut);font-size:14px}
 </style>
 <section id="s-koerper" hidden>
- <div class="sum"><span class="big" id="avg">–</span><span id="avgT">kg im 7-Tage-Schnitt</span></div>
+ <div class="sum"><span class="big" id="avg" hidden></span><span id="avgT">kg im 7-Tage-Schnitt</span></div>
  <p id="bText" class="mut"></p>
  <form id="fB" autocomplete="off">
   <div class="two"><label>Gewicht (kg)<input id="iW" inputmode="decimal"></label><label>Bauchumfang (cm)<input id="iU" inputmode="decimal"></label></div>
@@ -153,16 +149,16 @@ form{display:grid;gap:12px;margin-block:18px}label{font-weight:600;font-size:15p
 </section>
 
 <style>
-#fA{background:var(--soft);border-radius:18px;padding:18px;margin-top:0}#fA .no{background:none;border:0}
-fieldset{border:0;padding:0;margin:0}legend{padding:0;font-weight:600;font-size:15px;margin-bottom:6px}.dd{display:flex;flex-wrap:wrap;gap:8px}
+#fA{background:var(--soft);border-radius:16px;padding:16px;margin-top:0}#fA .no{background:none;border:0}
+fieldset{border:0;padding:0;margin:0}legend{padding:0;font-weight:600;font-size:14px;margin-bottom:8px}.dd{display:flex;flex-wrap:wrap;gap:8px}
 .dd label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-weight:500}.dd input{width:20px;height:20px;margin:0;accent-color:var(--c)}
-#gS{margin-block:18px 0}.grp{display:flex;align-items:center;gap:10px;margin-top:28px;padding-bottom:4px}
+#gS{margin-block:16px 0}.grp{display:flex;align-items:center;gap:12px;margin-top:28px;padding-bottom:4px}
 .grp::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,var(--bg) 0 3px,var(--a) 3.5px)}
-.dev{border-top:2px solid var(--line)}.dev>button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;text-align:left;background:none;border:0;padding:11px 0}
-.dev b{font-weight:600;font-size:18px;line-height:1.3}.dev b.r{font:400 19px/1.3 "Lilita One",sans-serif}.dev small{font-size:14px;color:var(--mut)}.dev .r{text-align:right}
-.det{background:var(--soft);border-radius:18px;padding:14px 16px 6px;margin-bottom:14px}.det svg{width:100%;height:150px;display:block}.det svg text{fill:var(--mut);font-size:13px}
-.h{display:grid;grid-template-columns:78px minmax(0,1fr);gap:0 10px;padding-block:7px;font-size:15px}.h small{grid-column:2;color:var(--mut);font-size:14px;overflow-wrap:anywhere}
-.act{display:flex;gap:22px;margin-top:4px}.act button{background:none;border:0;padding:0;color:var(--mark);font-weight:600}
+.dev{border-top:2px solid var(--line)}.dev>button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;text-align:left;background:none;border:0;padding:12px 0}
+.dev b{font-weight:600;font-size:16px;line-height:1.3}.dev b.r{font:400 20px/1.3 "Lilita One",sans-serif}.dev small{font-size:14px;color:var(--mut)}.dev .r{text-align:right}.dev span.r{font-size:14px;align-self:center}
+.det{background:var(--soft);border-radius:16px;padding:16px 16px 8px;margin-bottom:16px}.det svg{width:100%;height:150px;display:block}.det svg text{fill:var(--mut);font-size:14px}
+.h{display:grid;grid-template-columns:78px minmax(0,1fr);gap:0 12px;padding-block:8px;font-size:14px}.h small{grid-column:2;color:var(--mut);font-size:14px;overflow-wrap:anywhere}
+.act{display:flex;gap:24px;margin-top:4px}.act button{background:none;border:0;padding:0;color:var(--mark);font-weight:600}
 </style>
 <section id="s-geraete" hidden>
  <button id="addB" type="button" class="main" style="width:100%">Neues Gerät eintragen</button>
@@ -195,13 +191,13 @@ fieldset{border:0;padding:0;margin:0}legend{padding:0;font-weight:600;font-size:
 
 <style>
 nav{position:fixed;inset:auto 0 0;z-index:3;background:var(--bg);border-top:2px solid var(--line)}
-nav .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding-block:6px calc(8px + max(0px,env(safe-area-inset-bottom,0px) - 10px))}
-nav a{display:grid;justify-items:center;gap:1px;padding:5px 0;text-decoration:none;color:var(--mut);font-weight:600;font-size:13px;line-height:1.2;border-radius:14px}
-nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+nav .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding-block:8px calc(8px + max(0px,env(safe-area-inset-bottom,0px) - 10px))}
+nav a{display:grid;justify-items:center;gap:2px;padding:4px 0;text-decoration:none;color:var(--mut);font-weight:600;font-size:14px;line-height:1.2;border-radius:12px}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 nav a[aria-current]{background:var(--c);color:var(--on)}
 #timer{position:fixed;inset:auto 0 calc(68px + max(0px,env(safe-area-inset-bottom,0px) - 10px));background:var(--ink);color:var(--bg);z-index:2}
-#timer .wrap{display:flex;align-items:center;gap:14px;padding-block:8px}#timer .big{font-size:30px;flex:1}
-#timer button{background:none;border:2px solid currentColor;border-radius:12px;padding:0 14px}
+#timer .wrap{display:flex;align-items:center;gap:16px;padding-block:8px}#timer .big{font-size:28px;flex:1}
+#timer button{background:none;border:2px solid currentColor;border-radius:12px;padding:0 16px}
 #fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:4}#fx i{position:absolute;top:-20px;border-radius:50%;animation:fall 2.4s ease-in forwards}@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(700deg)}}
 </style>
 <div id="timer" hidden><div class="wrap"><span>Pause</span><span class="big" id="tT">1:30</span><button id="tX">Beenden</button></div></div>
@@ -423,7 +419,7 @@ function build(){const id=day+JSON.stringify(exs(day).map(e=>[e,ex(e)]));if(id==
   if(hd!==head)L.append(el('p',{className:'gh'},head=hd));
   const h=el('div',{},el('h3',{},x.n),el('p',{},x.d));if(x.x)h.append(el('p',{className:'note'},x.x));
   const ck=el('button',{type:'button',className:'chk'});ck.innerHTML='<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M5 14l6 6L21 7"/></svg>';ck.setAttribute('aria-label',x.n+' erledigt');ck.onclick=()=>step(e,Array(x.s||1).fill(true));r.append(el('div',{className:'top'},h,ck));
-  if(x.s)for(const[q,un,nm,lo,hi,mode]of[['kg','kg','Gewicht in kg',0,500,'decimal'],['reps','Wdh.','geschaffte Wiederholungen',1,100,'numeric']]){const i=el('input',{id:q+'-'+e,inputMode:mode,placeholder:'–'});i.dataset.q=q;i.setAttribute('aria-label',x.n+', '+nm);
+  if(x.s)for(const[q,un,nm,lo,hi,mode]of[['kg','kg','Gewicht in kg',0,500,'decimal'],['reps','Wdh.','geschaffte Wiederholungen',1,100,'numeric']]){const i=el('input',{id:q+'-'+e,inputMode:mode});i.dataset.q=q;i.setAttribute('aria-label',x.n+', '+nm);
    i.onchange=()=>{const v=num(i.value,lo,hi);if(v==null){i.value='';draw();return}if(!save(day,c=>{c.log??={};c.log[e]={...c.log[e],[q]:v,t:Date.now()}}))draw()};
    r.append(el('div',{className:'kg'+(q==='reps'?' rp':'')},i,el('span',{},un)))}
   const w=el('div',{className:'sets'});
@@ -461,10 +457,10 @@ function unform(){edit=null;$('fA').hidden=true;$('addB').hidden=false}
 const fdt=k=>k?dt(k).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'2-digit'}):'Früher';
 function devs(){const q=$('gS').value.trim().toLowerCase(),sig=q+open+JSON.stringify([G,D])+$('gL').clientWidth;if($('s-geraete').hidden||sig===gSig)return;gSig=sig;
  const L=$('gL'),ids=Object.keys(G).filter(i=>(G[i].name+' '+G[i].area).toLowerCase().includes(q)).sort((a,b)=>G[a].name.localeCompare(G[b].name,'de'));L.replaceChildren();
- if(!ids.length)L.append(el('p',{className:'mut',style:'padding-block:18px'},q?'Kein Gerät gefunden.':'Noch keine Geräte eingetragen.'));
+ if(!ids.length)L.append(el('p',{className:'mut',style:'padding-block:16px'},q?'Kein Gerät gefunden.':'Noch keine Geräte eingetragen.'));
  for(const a of AREA){const l=ids.filter(i=>G[i].area===a);if(!l.length)continue;{const t=el('h3',{className:'grp'},a);t.style.setProperty('--a',a==='Cardio'?'var(--ink)':COL[a][0]);t.style.color=TXT[a][dunkel.matches?1:0];L.append(t)}
   for(const i of l){const g=G[i],c=cur(i),P=past(i),C=isC(g),d=(g.days||[]).map(x=>TAG[x]).filter(Boolean),steps=C?['A','C','B'].filter(s=>[...S[s].a,...S[s].z].some(e=>E[e].dev===i)).map(s=>TAG[s]):[],pl=['Di','Do','Sa'].filter(x=>d.includes(x)||steps.includes(x));
-   const b=el('button',{type:'button'},el('b',{},g.name),el('b',{className:'r'},C?g.reps+' Min.':c.kg==null?'– kg':kgf(c.kg)+' kg'),el('small',{},pl.length?'Im Plan: '+pl.join(', '):'Nicht im Plan'),el('small',{className:'r'},C?'':g.sets+' × '+g.reps));
+   const b=el('button',{type:'button'},el('b',{},g.name),!C&&c.kg==null?el('span',{className:'r mut'},'Noch kein Gewicht'):el('b',{className:'r'},C?g.reps+' Min.':kgf(c.kg)+' kg'),el('small',{},pl.length?'Im Plan: '+pl.join(', '):'Nicht im Plan'),el('small',{className:'r'},C?'':g.sets+' × '+g.reps));
    b.setAttribute('aria-expanded',open===i);b.onclick=()=>{open=open===i?'':i;devs();[...L.querySelectorAll('.dev>button')].find(x=>x.dataset.i===i)?.focus({preventScroll:true})};b.dataset.i=i;
    const w=el('div',{className:'dev'},b);L.append(w);if(open!==i)continue;
    const t=el('div',{className:'det'}),K=P.filter(x=>x.kg!=null),V=K.filter(x=>x.date);w.append(t);
@@ -495,12 +491,12 @@ function draw(){
  $('wSum').textContent=f(tot);$('wGoal').textContent='von '+f(BUDGET)+' kcal, '+(left>=0?'noch '+f(left)+' übrig':f(-left)+' darüber');$('wBar').style.width=Math.min(100,tot/BUDGET*100)+'%';
  $('res').textContent=res>=0?f(res)+' kcal in der Partykasse':'Partykasse ist leer';
  $('resT').textContent=res>=0?'So viel ist für besondere Tage frei, wenn du an den übrigen Tagen etwa '+f(DAY)+' kcal isst. Tage ohne Eintrag zählen mit '+f(DAY)+'.':'Mit etwa '+f(DAY)+' kcal an den übrigen Tagen landest du '+f(-res)+' kcal über dem Wochenziel. Iss trotzdem normal weiter, es zählt der Schnitt über mehrere Wochen.';
- $('week').replaceChildren(...ks.map((x,i)=>{const c=sum(x),z=el('i');z.style.width=Math.min(100,c/3600*100)+'%';return el('div',{},el('span',{},DN[i]),el('span',{className:'bar'},z),el('small',{},c?f(c):'–'))}));
+ $('week').replaceChildren(...ks.map((x,i)=>{const c=sum(x),z=el('i');z.style.width=Math.min(100,c/3600*100)+'%';return el('div',{className:c?'':'leer'},el('span',{},DN[i]),el('span',{className:'bar'},z),el('small',{},c?f(c):'kein Eintrag'))}));
  // Körper
  for(const[i,q]of[['iW','weight'],['iU','waist']])if(document.activeElement!==$(i)&&$(i).dataset.d!==day+(get(day)[q]??'')){$(i).value=get(day)[q]!=null?kgf(get(day)[q]):'';$(i).dataset.d=day+(get(day)[q]??'')}
  const av=(a,b)=>{const v=Object.keys(D).filter(x=>x>a&&x<=b&&D[x].weight!=null).map(x=>D[x].weight);return v.length?v.reduce((q,r)=>q+r)/v.length:null};
  const a1=av(add(day,-7),day),a0=av(add(day,-14),add(day,-7)),u=Object.keys(D).filter(x=>x<=day&&D[x].waist!=null).sort().pop();
- $('avg').textContent=a1==null?'–':f(a1,1);
+ $('avg').hidden=a1==null;$('avg').textContent=a1==null?'':f(a1,1);$('avgT').textContent=a1==null?'Noch kein Gewicht in den letzten 7 Tagen':'kg im 7-Tage-Schnitt';
  $('bText').textContent=(a1!=null&&a0!=null?'Woche davor: '+f(a0,1)+' kg. ':'')+(u?'Bauchumfang zuletzt '+kgf(D[u].waist)+' cm. ':'')+[START.w!=null&&'Start: '+kgf(START.w)+' kg.',START.u!=null&&'Bauchumfang am Start: '+kgf(START.u)+' cm.',TARGET!=null&&'Etappenziel: '+kgf(TARGET)+' kg.'].filter(Boolean).join(' ');
  chart();devs();doneList();won();scene(tb,tb==='koerper'?a1:res);quick()}
 function quick(){const m=new Map();for(const k of Object.keys(D).sort().reverse())for(const x of[...(D[k].food||[])].reverse())if(x.n&&!m.has(x.n.toLowerCase()))m.set(x.n.toLowerCase(),x);
